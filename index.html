@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkillConnect - Frontend Only Project</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>SkillConnect</h1>
+      <p class="subtitle">
+        Connect skilled developers with organisations (Frontend Only Demo)
+      </p>
+      <nav class="nav-buttons">
+        <button data-section="user-section">User Registration</button>
+        <button data-section="org-section">Organisation Panel</button>
+        <button data-section="chat-section">Chat</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- USER REGISTRATION SECTION -->
+      <section id="user-section" class="section active-section">
+        <h2>Register as User (Developer)</h2>
+        <form id="user-form" class="form-grid">
+          <label>
+            Full Name
+            <input type="text" id="user-name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" id="user-email" required />
+          </label>
+          <label>
+            Phone Number
+            <input type="tel" id="user-phone" required />
+          </label>
+          <label>
+            Address
+            <input type="text" id="user-address" />
+          </label>
+          <label>
+            Photo URL (optional)
+            <input type="url" id="user-photo" placeholder="https://example.com/photo.jpg" />
+          </label>
+          <label>
+            Skills in Computer Languages
+            <input
+              type="text"
+              id="user-skills"
+              placeholder="e.g. C, C++, Java, Python, HTML"
+              required
+            />
+          </label>
+          <button type="submit" class="primary-btn">Register User</button>
+        </form>
+
+        <h3>Registered Users (Stored in Browser)</h3>
+        <div id="user-list" class="card-list"></div>
+      </section>
+
+      <!-- ORGANISATION SECTION -->
+      <section id="org-section" class="section">
+        <h2>Organisation Panel</h2>
+
+        <div class="two-column">
+          <div>
+            <h3>Register Organisation</h3>
+            <form id="org-form" class="form-grid">
+              <label>
+                Organisation Name
+                <input type="text" id="org-name" required />
+              </label>
+              <label>
+                Email
+                <input type="email" id="org-email" required />
+              </label>
+              <label>
+                Phone Number
+                <input type="tel" id="org-phone" required />
+              </label>
+              <label>
+                Address
+                <input type="text" id="org-address" />
+              </label>
+              <button type="submit" class="primary-btn">Save Organisation</button>
+            </form>
+            <p class="info-text">
+              The last registered organisation will be treated as the
+              <strong>current active organisation</strong> for search & chat.
+            </p>
+            <p class="info-text">
+              Current Organisation:
+              <span id="current-org-label" class="tag">None</span>
+            </p>
+          </div>
+
+          <div>
+            <h3>Search Developers by Skill</h3>
+            <div class="search-box">
+              <input
+                type="text"
+                id="search-skills"
+                placeholder="e.g. Java, Python (comma separated)"
+              />
+              <button id="btn-search-users" class="secondary-btn">Search</button>
+            </div>
+            <p class="info-text">
+              Tip: It will match users whose skills contain <strong>all</strong> given words.
+            </p>
+          </div>
+        </div>
+
+        <h3>Search Results</h3>
+        <div id="search-results" class="card-list"></div>
+
+        <h3>Notifications (Simulated Email & SMS)</h3>
+        <div id="notification-area" class="notification-area"></div>
+      </section>
+
+      <!-- CHAT SECTION -->
+      <section id="chat-section" class="section">
+        <h2>Chat Between Organisation & User</h2>
+
+        <div class="chat-info-bar">
+          <p>
+            Active Organisation:
+            <span id="chat-org-label" class="tag">None</span>
+          </p>
+          <label>
+            Select User:
+            <select id="chat-user-select">
+              <option value="">-- Choose a user --</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="chat-container">
+          <div id="chat-messages" class="chat-messages">
+            <p class="info-text">Select a user and start chatting.</p>
+          </div>
+
+          <div class="chat-input-bar">
+            <div class="sender-switch">
+              <span>Send as:</span>
+              <label>
+                <input type="radio" name="senderType" value="org" checked />
+                Organisation
+              </label>
+              <label>
+                <input type="radio" name="senderType" value="user" />
+                User
+              </label>
+            </div>
+            <textarea
+              id="chat-input"
+              rows="2"
+              placeholder="Type your message..."
+            ></textarea>
+            <button id="btn-send-message" class="primary-btn">Send</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
